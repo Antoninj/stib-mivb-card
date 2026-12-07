@@ -1,0 +1,24 @@
+name: HACS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Check JavaScript syntax
+        run: node --check stib-mivb-card.js
+
+      - name: Validate the dashboard plugin
+        uses: hacs/action@main
+        with:
+          category: plugin
